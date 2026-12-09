@@ -175,7 +175,7 @@ def paper_claim : Prop :=
     (∀ x y, β x y - β y x = - f ⁅x, y⁆) →
       (∀ x y, (β x y - β y x) = - (β y x - β x y)) ∧
       ∀ x y z,
-        (let B : L → L → R := fun x y => β x y - β y x
+        (let B : L → L → R := fun x y => β x y - β y x;
          - B ⁅x, y⁆ z + B ⁅x, z⁆ y - B ⁅y, z⁆ x = 0)) ∧
   -- (11) symmetric part cannot be a nonzero alternating cochain
   (∀ {R L : Type} [CommRing R] [Invertible (2 : R)] (β : L → L → R),

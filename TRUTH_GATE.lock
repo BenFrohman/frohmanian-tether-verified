@@ -16,7 +16,7 @@
     "Frohman.Tether.CE.cocycle_of_coboundary",
     "Frohman.Tether.CE.symPart_not_cochain"
   ],
-  "lock_region_sha256": "83810cb14d05ead81ebadc38b03f47a1cce0ec0bb8fe6f81318aa4abdc0be33a",
+  "lock_region_sha256": "bf0672f6c8f21754d54dcf88277e41fd52fd010456d35d77441ddd4f2a7d26f3",
   "draft_dirs": [
     "FTVerified/Draft"
   ],
