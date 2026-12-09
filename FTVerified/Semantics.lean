@@ -50,7 +50,14 @@ claim. `certifying` stays false until every remaining paper statement is locked.
 namespace TruthGate
 
 open Frohman.Tether
-open FrohmanianTether
+-- Open only the names this file uses: a plain `open FrohmanianTether` would also activate its
+-- scoped notation `κ` (for `FrohmanianTether.kappa`), which breaks every binder named `κ` below.
+open FrohmanianTether (Functional TetherKernel tetherKernel_self_nonpos
+  tetherKernel_degenerates_on_kinetic_energy)
+open ArnoldGeometric (CoadjointOrbit FunctionalDerivative KineticEnergyHamiltonian
+  velocity_from_vorticity)
+open NavierStokes3D (div)
+open MeasureTheory (Integrable)
 open scoped InnerProductSpace RealInnerProductSpace
 
 -- TRUTH-GATE LOCK BEGIN
@@ -146,7 +153,7 @@ def paper_claim : Prop :=
     ∀ (κ w : ℝ) (u : H), u ≠ 0 →
       ∀ (C3 : LinearMap.BilinForm ℝ H → Prop),
         (∀ (c : ℝ) (Bc : LinearMap.BilinForm ℝ H),
-          (∀ F G, Bc F G = paperT c 1 u) → C3 Bc → c = κ * w) →
+          (∀ F G, Bc F G = paperT c 1 u F G) → C3 Bc → c = κ * w) →
         ∀ B : LinearMap.BilinForm ℝ H,
           ((∀ F G, B F G = B G F) ∧
             (∀ g : H ≃ₗᵢ[ℝ] H, g u = u → ∀ F G, B (g F) (g G) = B F G) ∧
@@ -257,7 +264,7 @@ theorem intended_correspondence : formal_claim ↔ paper_claim := by
             C3 B :=
         ⟨hB.symm, hB.c1, hB.c2, hB.c3⟩
       have hfix' : ∀ (c : ℝ) (Bc : LinearMap.BilinForm ℝ H),
-          (∀ F G, Bc F G = paperT c 1 u) → C3 Bc → c = κ * w := by
+          (∀ F G, Bc F G = paperT c 1 u F G) → C3 Bc → c = κ * w := by
         intro c Bc hBc hc
         have hEq : Bc = 𝔗_F[c, 1, u] := LinearMap.ext₂ fun F G => by
           rw [hBc F G, ← hT]
