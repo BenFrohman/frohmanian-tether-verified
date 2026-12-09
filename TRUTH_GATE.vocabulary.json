@@ -1,0 +1,64 @@
+{
+  "locks": {
+    "main lock": {
+      "paper_vocabulary": [
+        {
+          "name": "TetherKernel",
+          "why": "The audit paper names the kernel pairing TetherKernel as the object of the kernel C2 and C3 theorems; the paper side uses that name and writes the hypotheses out."
+        },
+        {
+          "name": "Functional",
+          "why": "The paper's kernel statements are about functionals on the coadjoint orbit model."
+        },
+        {
+          "name": "CoadjointOrbit",
+          "why": "The paper's kernel statements are indexed by a coadjoint orbit."
+        },
+        {
+          "name": "KineticEnergyHamiltonian",
+          "why": "The paper's kernel C2 conclusion is vanishing against the kinetic-energy Hamiltonian."
+        },
+        {
+          "name": "FunctionalDerivative",
+          "why": "One hypothesis of the kernel C2 theorem is an identification of this derivative with reconstructed velocity."
+        },
+        {
+          "name": "velocity_from_vorticity",
+          "why": "The reconstructed velocity appearing in the kernel C2 hypotheses."
+        },
+        {
+          "name": "div",
+          "why": "The divergence-free hypothesis of the kernel C2 theorem."
+        },
+        {
+          "name": "Fld",
+          "why": "The paper's field model: finite Fourier sums a = Σ_k â_k e^{ik·x}, (Fin 3 → ℤ) →₀ (Fin 3 → ℂ) (FieldJacobi.lean)."
+        },
+        {
+          "name": "br",
+          "why": "The paper's vector-field Lie bracket [a,b], given mode by mode in the Notation paragraph (FieldJacobi.lean)."
+        },
+        {
+          "name": "pr",
+          "why": "The paper's pairing ⟨a,b⟩ = Σ_k â_k · b̂_{−k} (FieldJacobi.lean)."
+        },
+        {
+          "name": "VelocityField",
+          "why": "The kernel model's velocity fields T3 → ℝ³ that the paper's tethered_jacobi_identity item quantifies over."
+        },
+        {
+          "name": "cyclicLiePairing",
+          "why": "The integrand ∫ cyclicLiePairing(X,Y,Z) that the paper names in the hypotheses h_ident, h_vanish of tethered_jacobi_identity."
+        },
+        {
+          "name": "jacobiator",
+          "why": "The kernel-model jacobiator(F,G,H,ω) that the paper names in the tethered_jacobi_identity item (the abstract-model J is written out with paperJ)."
+        },
+        {
+          "name": "volume",
+          "why": "The paper side writes the Lebesgue measure MeasureTheory.volume on EuclideanSpace ℝ (Fin 3); the lint matches the short name, which the repository also uses for NavierStokes3D.volume := MeasureTheory.volume (NS_Equations.lean)."
+        }
+      ]
+    }
+  }
+}
