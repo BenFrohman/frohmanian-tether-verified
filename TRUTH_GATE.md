@@ -140,41 +140,144 @@ python3 -m unittest discover -s scripts/tests -p 'test_truth_gate_classify.py' -
 ## The locked claim of this repository
 
 * Paper: `paper/frohmanian-tether-verified.tex`
-* sha256: `9653476e11264bfbc49db8b9ca99615e1ac9ed004b5357de0430126bf4fd2500`
-* Section: Proved results (C1/C3, C2) and the energy-budget refutation; uniqueness and the comparison bound as recorded in Conditional results
-* Main theorem(s): `energy_damping_iff_not_degenerate`, `frohmanianTether_self_nonpos_of_mul_nonneg`, `frohmanianTether_invariant`, `frohmanianTether_degenerate`, `tetherKernel_self_nonpos`, `tetherKernel_degenerates_on_kinetic_energy`, `uniqueness_of_minimal_metric_tether`, `comparison_bound`, `CE.d2_d1`, `CE.cocycle_of_coboundary`, `CE.symPart_not_cochain`
-* Lock file: `TRUTH_GATE.lock`; semantics: `FTVerified/Semantics.lean`
+* sha256: `5c3c091efe8e0cc4d3bb1c1be67ae5fa906f8a079157a0a0b35099d7f576cde0`
+* Section: every stated result: each item of Sections "Proved results", "Conditional results"
+  and "Refuted claims", with the Notation paragraph of Section "Artifact"
+* Main theorem(s): `Frohman.Tether.piU_comm_isometry`, `Frohman.Tether.frohmanianTether_invariant`, `Frohman.Tether.frohmanianTether_self_nonpos`, `Frohman.Tether.frohmanianTether_self_nonpos_of_mul_nonneg`, `FrohmanianTether.tetherKernel_self_nonpos`, `Frohman.Tether.frohmanianTether_degenerate`, `FrohmanianTether.tetherKernel_degenerates_on_kinetic_energy`, `Frohman.Tether.jacobiator_nine_terms`, `Frohman.Tether.jacobi_iff_mixed_cancel`, `Frohman.Tether.FieldJacobi.jacF_eq_zero`, `Frohman.Tether.FieldJacobi.jacT_eq_mixedSum`, `Frohman.Tether.frohmanianTether_feedback`, `Frohman.Tether.feedback_fixes_coefficient`, `Frohman.Tether.routeA_determines_kappa`, `Frohman.Tether.uniqueness_of_minimal_metric_tether`, `Frohman.Tether.CE.d2_d1`, `Frohman.Tether.CE.cocycle_of_coboundary`, `Frohman.Tether.CE.symPart_not_cochain`, `Frohman.Tether.jacobiator_eq_zero_of_central`, `Frohman.Tether.FieldJacobi.shearY_jacobi_holds`, `FrohmanianTether.tethered_jacobi_identity`, `Frohman.Tether.comparison_bound`, `Frohman.Tether.Riccati.tethered_ceiling`, `Frohman.Tether.layer2_bound`, `Frohman.Tether.Riccati.riccati_blowup`, `Frohman.Tether.viscous_nonpos_at_max`, `Frohman.Tether.periodic_exists_max`, `Frohman.Tether.frohmanian_symplectic_tether_theorem`, `Frohman.Tether.frohmanian_symplectic_tether_theorem_global`, `FrohmanianTether.ObstructionAudit.energy_damping_iff_not_degenerate`, `FrohmanianTether.ObstructionAudit.bilin_kernel_of_nonpos_of_self_zero`, `Frohman.Tether.JacobiWitness.tethered_jacobiator_ne_zero`, `Frohman.Tether.FieldJacobi.shearY_jacobi_fails_transverse`, `Frohman.Tether.FieldJacobi.divFree_aZ`, `Frohman.Tether.FieldMetriplectic.dissF_nonpos`, `Frohman.Tether.FieldJacobi.shearX_jacobi_fails`, `Frohman.Tether.FieldJacobi.not_divFree_uX`
+* Lock file: `TRUTH_GATE.lock` (`"certifying": true`, one `claims` entry per item); semantics: `FTVerified/Semantics.lean`
 
-Verbatim quote:
+Structure: one pair `formal_claim_<id>` / `paper_claim_<id>` per item, each with its own proved
+equivalence `corr_<id>`; `formal_claim`, `paper_claim` and `intended_correspondence` are the
+conjunctions. Claim ids: `inv`, `selfnonpos`, `degen`, `nine`, `fieldjac`, `feedback`, `unique`, `ce`, `special`, `majorant`, `maxprinciple`, `routeA`, `energy`, `witness`, `shearx`.
+
+How each equivalence is proved: the paper side writes `Π_u`, `𝔗_F`, `J`, `M`, the classical
+bracket, calibrated and Route-A feedback, admissibility, the field-model projection, tether,
+bracket and jacobiator, the shear fields and the ODE right-hand sides with the paper's formulas.
+The equivalences go through `piU_apply` (the library's `Π_u` is an orthogonal projection, not
+that formula), `frohmanianTether_apply`, `antiPart_apply`, the structure fields of
+`IsClassicalBracket`, `ProducesControllableNegativeFeedback`, `RouteAFeedback`,
+`IsAdmissibleCorrection` and `NSTetherSolution` (unbundled on the paper side), binder reordering,
+and unfolding of the field-model and ODE definitions to the paper's formulas. The kernel-model
+items (`TetherKernel`, `tethered_jacobi_identity`) use the names the paper uses, listed with
+reasons in `TRUTH_GATE.vocabulary.json`; their hypotheses are written out.
+
+Outside the lock: Section "Open and not formalized" (Alain's Curve, the Frohmanian Curve, the
+symplectic/Melnikov/spectral/holographic representations, the explicit majorant ODE, and the
+Clay-standard claim). It states no result: it lists what has no Lean counterpart and remains open.
+The abstract, the Artifact paragraph and the Conclusion summarize the locked items and claim
+nothing beyond them.
+
+Verbatim quotes (also in the doc comment of `FTVerified/Semantics.lean`):
+
+Notation paragraph (Section 1):
 
 ```
-\item \textbf{The tether damps the energy budget.} This is refuted. Let $B$ be a symmetric bilinear form on a real vector space $V$ with $B(x,x)\le0$ for all $x\in V$ (C3), and let $h\in V$ stand for $\delta H$. Then $B(h,h)<0$ if and only if $B(m,h)\neq0$ for some $m\in V$. Consequently, if $B(m,h)=0$ for all $m$ (C2), then $B(h,h)=0$, so the tether contributes nothing to $dH/dt$; and if $B(h,h)=0$, then $B(m,h)=0$ for all $m$
+\paragraph{Notation.} In the abstract model, $H$ is a real inner-product space, $u\in H$, $\kappa,w\in\mathbb{R}$, $\Pi_u x=x-(\langle u,x\rangle/\|u\|^2)\,u$ (with $0/0=0$, so $\Pi_0x=x$), and $\mathfrak{T}_F[\kappa,w,u](F,G)=-\kappa w\,\langle\Pi_uF,\Pi_uG\rangle$. A linear isometry of $H$ means a linear isometric bijection $g\colon H\to H$. For a map $P\colon H\times H\to H$, write $t(a,b)=\mathfrak{T}_F[\kappa,w,u](a,b)\,u$, $\{a,b\}=P(a,b)+t(a,b)$, $J(a,b,c)=\{\{a,b\},c\}+\{\{b,c\},a\}+\{\{c,a\},b\}$ and $M(a,b,c)=P(t(a,b),c)+t(P(a,b),c)$; $P$ is a classical bracket (\lean{IsClassicalBracket}) if $P(x+y,z)=P(x,z)+P(y,z)$ and $P(P(a,b),c)+P(P(b,c),a)+P(P(c,a),b)=0$ for all $a,b,c,x,y,z$. In the field model, a field is a finite Fourier sum $a=\sum_k\hat a_k e^{ik\cdot x}$ on $\mathbb{T}^3$ with $k\in\mathbb{Z}^3$, $\hat a_k\in\mathbb{C}^3$; $[a,b]$ is the vector-field Lie bracket, given mode by mode by $[v e^{ip\cdot x},w e^{iq\cdot x}]=i((v\cdot q)w-(w\cdot p)v)e^{i(p+q)\cdot x}$; $\langle a,b\rangle=\sum_k\hat a_k\cdot\hat b_{-k}$; for $\kappa,w\in\mathbb{C}$, $\Pi_u x=x-(\langle u,x\rangle/\langle u,u\rangle)\,u$, $T(a,b)=-\kappa w\,\langle\Pi_ua,\Pi_ub\rangle\,u$, $\{a,b\}_T=[a,b]+T(a,b)$ and $J_T(a,b,c)=\{\{a,b\}_T,c\}_T+\{\{b,c\}_T,a\}_T+\{\{c,a\}_T,b\}_T$. A field $a$ is divergence-free if $k\cdot\hat a_k=0$ for every $k$, $x$-directed if $\hat a_k$ has zero second and third components for every $k$, and real if $\hat a_{-k}=\overline{\hat a_k}$ componentwise for every $k$.
 ```
 
-```lean
-def formal_claim : Prop :=
-  ∀ (V : Type) [AddCommGroup V] [Module ℝ V] (B : LinearMap.BilinForm ℝ V),
-    (∀ x y, B x y = B y x) → (∀ x, B x x ≤ 0) → ∀ h : V,
-      (B h h < 0 ↔ ∃ m, B m h ≠ 0)
+Section "Proved results", item "Locality (C1)":
 
-def paper_claim : Prop :=
-  ∀ (V : Type) [AddCommGroup V] [Module ℝ V] (B : LinearMap.BilinForm ℝ V),
-    (∀ x y, B x y = B y x) → (∀ x, B x x ≤ 0) → ∀ h : V,
-      (B h h < 0 ↔ ∃ m, B m h ≠ 0) ∧
-      ((∀ m, B m h = 0) → B h h = 0) ∧
-      (B h h = 0 → ∀ m, B m h = 0)
+```
+\item \textbf{Locality (C1).} Let $g$ be a linear isometry of $H$ with $gu=u$. Then $\Pi_u(gx)=g(\Pi_ux)$ for every $x\in H$ (\lean{piU_comm_isometry}), and $\mathfrak{T}_F[\kappa,w,u](gF,gG)=\mathfrak{T}_F[\kappa,w,u](F,G)$ for all $\kappa,w\in\mathbb{R}$ and $F,G\in H$ (\lean{frohmanianTether_invariant}).
+```
+
+Section "Proved results", item "Nonpositive self-pairing (C3)":
+
+```
+\item \textbf{Nonpositive self-pairing (C3).} If $\kappa\ge0$ and $w\ge0$, then $\mathfrak{T}_F[\kappa,w,u](F,F)\le0$ for every $F\in H$ (\lean{frohmanianTether_self_nonpos}); the same conclusion holds under the weaker hypothesis $\kappa w\ge0$ (\lean{frohmanianTether_self_nonpos_of_mul_nonneg}). Independently, the kernel pairing satisfies $\mathrm{TetherKernel}\,\omega\,F\,F\le0$ for every coadjoint-orbit point $\omega$ and every functional $F$, with no extra hypothesis (\lean{tetherKernel_self_nonpos}).
+```
+
+Section "Proved results", item "Exact degeneracy on kinetic energy (C2)":
+
+```
+\item \textbf{Exact degeneracy on kinetic energy (C2).} In the abstract model, $\mathfrak{T}_F[\kappa,w,u](F,u)=0$ for every $F$ (\lean{frohmanianTether_degenerate}), unconditionally in $u$. In the kernel model, $\mathrm{TetherKernel}\,\omega\,F\,\mathrm{KineticEnergyHamiltonian}=0$ is proved only under three hypotheses: the functional derivative of the kinetic-energy Hamiltonian equals the reconstructed velocity, that velocity is divergence-free, and its squared speed is integrable (\lean{tetherKernel_degenerates_on_kinetic_energy}). Those three hypotheses remain assumptions of that theorem; the identity is not proved without them.
+```
+
+Section "Proved results", item "Nine-term Jacobi expansion":
+
+```
+\item \textbf{Nine-term Jacobi expansion.} Let $P$ be a classical bracket. Then $J(a,b,c)=[P(P(a,b),c)+P(P(b,c),a)+P(P(c,a),b)]+[M(a,b,c)+M(b,c,a)+M(c,a,b)]+[t(t(a,b),c)+t(t(b,c),a)+t(t(c,a),b)]$ for all $\kappa,w\in\mathbb{R}$ and $u,a,b,c\in H$ (\lean{jacobiator_nine_terms}). For every set $R\subseteq H$, $J(a,b,c)=0$ for all $a,b,c\in R$ if and only if $M(a,b,c)+M(b,c,a)+M(c,a,b)=0$ for all $a,b,c\in R$ (\lean{jacobi_iff_mixed_cancel}). This is an expansion identity, not a proof that the jacobiator vanishes in general.
+```
+
+Section "Proved results", item "Field-model Jacobi expansion":
+
+```
+\item \textbf{Field-model Jacobi expansion.} The classical field jacobiator vanishes: $[[a,b],c]+[[b,c],a]+[[c,a],b]=0$ for all fields $a,b,c$ (\lean{FieldJacobi.jacF_eq_zero}). If $\langle u,u\rangle\neq0$, then for all $\kappa,w\in\mathbb{C}$ and fields $a,b,c$, $J_T(a,b,c)$ equals the mixed sum $([T(a,b),c]+T([a,b],c))+([T(b,c),a]+T([b,c],a))+([T(c,a),b]+T([c,a],b))$ (\lean{FieldJacobi.jacT_eq_mixedSum}).
+```
+
+Section "Conditional results", item "Negative feedback with a fixed coefficient (C3)":
+
+```
+\item \textbf{Negative feedback with a fixed coefficient (C3).} Say that a bilinear form $B$ on $H$ gives calibrated negative feedback with coefficient $\kappa w$ at $u$ if $B(F,F)\le0$ for every $F$ and some $e\in H$ with $\langle u,e\rangle=0$ and $\|e\|=1$ has $B(e,e)=-\kappa w$. If $H$ is finite-dimensional with $\dim H\ge2$, $\kappa\ge0$ and $w\ge0$, then $\mathfrak{T}_F[\kappa,w,u]$ gives calibrated negative feedback with coefficient $\kappa w$ at $u$ (\lean{frohmanianTether_feedback}). If $\mathfrak{T}_F[c,1,u]$ gives calibrated negative feedback with coefficient $\kappa w$ at $u$, then $c=\kappa w$ (\lean{feedback_fixes_coefficient}). Route-A feedback for $B$ at $\omega$ with stretching $S$ and weight $w$ (\lean{RouteAFeedback}) means: $B(F,F)\le0$ for every $F$; $\langle u,\omega\rangle=0$; $\|\omega\|=1$; $B(\omega,\omega)+Sw=0$; and $\tfrac12(B(F,G)-B(G,F))=0$ whenever $\langle u,F\rangle=\langle u,G\rangle=0$. If $w\neq0$ and $\mathfrak{T}_F[\kappa,w,u]$ is Route-A feedback at $\omega$ with stretching $S$ and weight $w$, then $\kappa=S$ (\lean{routeA_determines_kappa}).
+```
+
+Section "Conditional results", item "Uniqueness (C4/C5)":
+
+```
+\item \textbf{Uniqueness (C4/C5).} Assume $H$ is finite-dimensional with $\dim H\ge3$ and $u\neq0$, and let $C3$ be a predicate on bilinear forms on $H$ that fixes the coefficient: whenever a bilinear form $B$ equals $\mathfrak{T}_F[c,1,u]$ and satisfies $C3$, then $c=\kappa w$. Then every bilinear form $B$ on $H$ that is symmetric, satisfies C1 ($B(gF,gG)=B(F,G)$ for every linear isometry $g$ with $gu=u$), satisfies C2 ($B(F,u)=0$ for every $F$) and satisfies $C3$ equals $\mathfrak{T}_F[\kappa,w,u]$ (\lean{uniqueness_of_minimal_metric_tether}). The result is not proved in infinite dimension, and not proved for an arbitrary $C3$ that does not fix the coefficient.
+```
+
+Section "Conditional results", item "Chevalley--Eilenberg closure":
+
+```
+\item \textbf{Chevalley--Eilenberg closure.} Let $L$ be a Lie algebra over a commutative ring $R$, and put $d_1f(x,y)=-f([x,y])$ and $d_2c(x,y,z)=-c([x,y],z)+c([x,z],y)-c([y,z],x)$. Then $d_2(d_1f)(x,y,z)=0$ for every linear functional $f$ and all $x,y,z$ (\lean{CE.d2_d1}). If the antisymmetrization $c(x,y)=\beta(x,y)-\beta(y,x)$ of a map $\beta\colon L\times L\to R$ equals $d_1f$, then $c$ is a cocycle: $c(x,y)=-c(y,x)$ and $d_2c(x,y,z)=0$ for all $x,y,z$ (\lean{CE.cocycle_of_coboundary}). If $2$ is invertible in $R$ and the symmetrization $s(x,y)=\beta(x,y)+\beta(y,x)$ is alternating, $s(x,y)=-s(y,x)$ for all $x,y$, then $s=0$ (\lean{CE.symPart_not_cochain}): the symmetric tether is not a CE cochain.
+```
+
+Section "Conditional results", item "Jacobi in special cases":
+
+```
+\item \textbf{Jacobi in special cases.} If $P$ is a classical bracket with $P(u,c)=0$ for every $c$, $P(rx,z)=rP(x,z)$ for all $r\in\mathbb{R}$ and $x,z\in H$, and $\Pi_u(P(a,b))=0$ for all $a,b$, then $J(a,b,c)=0$ for all $\kappa,w\in\mathbb{R}$ and $a,b,c\in H$ (\lean{jacobiator_eq_zero_of_central}). If the fields $a,b,c$ are $x$-directed and divergence-free, then $J_T(a,b,c)=0$ at $u=(\sin y,0,0)$ for all $\kappa,w\in\mathbb{C}$ (\lean{FieldJacobi.shearY_jacobi_holds}). \lean{tethered_jacobi_identity} does not prove cancellation: for functionals $F,G,H$, a coadjoint-orbit point $\omega$ and velocity fields $X,Y,Z$ with $\delta F/\delta\omega=X$, $\delta G/\delta\omega=Y$, $\delta H/\delta\omega=Z$, it derives $\mathrm{jacobiator}(F,G,H,\omega)=0$ from the two assumptions $h_{\mathrm{ident}}$: $\mathrm{jacobiator}(F,G,H,\omega)=\int\mathrm{cyclicLiePairing}(X,Y,Z)$ and $h_{\mathrm{vanish}}$: $\int\mathrm{cyclicLiePairing}(X,Y,Z)=0$, so the vanishing itself remains an open hypothesis of that theorem.
+```
+
+Section "Conditional results", item "Majorant and quartic absorption":
+
+```
+\item \textbf{Majorant and quartic absorption.} Let $y,y'\colon\mathbb{R}\to\mathbb{R}$, $C,\kappa''\in\mathbb{R}$ and $T\in\mathbb{R}$ with $\kappa''>0$ and $y(0)\ge0$, where $y$ is continuous on $[0,T]$, has right derivative $y'(x)$ at every $x\in[0,T)$, and satisfies $y'(x)\le Cy(x)^2-\kappa''y(x)^3$ for $x\in[0,T)$. Then $y(t)\le\max(y(0),C/\kappa'')$ for every $t\in[0,T]$ (\lean{comparison_bound}, \lean{Riccati.tethered_ceiling}); in particular this holds with $\kappa''=\kappa/2-C_{\mathrm{abs}}$ whenever $\kappa/2-C_{\mathrm{abs}}>0$ (\lean{layer2_bound}). Without absorption, an explicit Riccati solution blows up: if $C>0$ and $y_0>0$, then for every $M$ there is $t$ with $0\le t<1/(Cy_0)$ and $y_0/(1-Cy_0t)>M$ (\lean{Riccati.riccati_blowup}). The differential inequality for a Navier--Stokes solution is not proved here.
+```
+
+Section "Conditional results", item "Maximum-principle feedback":
+
+```
+\item \textbf{Maximum-principle feedback.} Let $\omega\colon\mathbb{R}^3\to\mathbb{R}^3$ and $x\in\mathbb{R}^3$ with $\|\omega(z)\|\le\|\omega(x)\|$ for every $z$, let $\nu\ge0$, and assume that for each coordinate direction $e_i$ the map $t\mapsto\omega(x+te_i)$ is differentiable with differentiable derivative. Then the viscous term at the maximum is nonpositive: $\nu\sum_{i}\langle\omega(x),\tfrac{d^2}{dt^2}\omega(x+te_i)|_{t=0}\rangle\le0$ (\lean{viscous_nonpos_at_max}). A continuous $g\colon\mathbb{R}^3\to\mathbb{R}$ with $g(z+e_i)=g(z)$ for all $z$ and $i$ attains its maximum: some $x$ has $g(z)\le g(x)$ for every $z$ (\lean{periodic_exists_max}).
+```
+
+Section "Conditional results", item "Route-A uniqueness, and global regularity only under open hypotheses":
+
+```
+\item \textbf{Route-A uniqueness, and global regularity only under open hypotheses.} \lean{frohmanian_symplectic_tether_theorem} is not a smoothness theorem: if $H$ is finite-dimensional with $\dim H\ge3$, $S\ge0$, $w>0$, $u\neq0$, $\langle u,\omega\rangle=0$ and $\|\omega\|=1$, then a bilinear form $B$ is symmetric, satisfies C1, satisfies C2 and is Route-A feedback at $\omega$ with stretching $S$ and weight $w$ if and only if $B=\mathfrak{T}_F[\kappa,w,u]$ for some $\kappa$ with $\kappa=S$. Under the same hypotheses, \lean{frohmanian_symplectic_tether_theorem_global} packages $\mathfrak{T}_F[S,w,u](F,u)=0$ for every $F$, that equivalence, and a smoothness conclusion that assumes $\kappa''=S/2-C_{\mathrm{abs}}>0$ and the named hypotheses \lean{NSTetherEnstrophyInequality}, \lean{BKMContinuation} and \lean{LocalContinuation}, all of which remain open. Precisely: let $y,y'\colon\mathbb{R}\to\mathbb{R}$ with $y(0)\ge0$ and let $\mathcal{S}(T)$ (``smooth on $[0,T]$'') be a property of $T\in\mathbb{R}$ with $\mathcal{S}(0)$ and $\mathcal{S}(T)\Rightarrow\mathcal{S}(T')$ for $T'\le T$; if (enstrophy inequality) whenever $\mathcal{S}(T)$, $y$ is continuous on $[0,T]$, has right derivative $y'(x)$ at every $x\in[0,T)$ and $y'(x)\le Cy(x)^2-\kappa''y(x)^3$ there; (BKM) whenever $T>0$, $\mathcal{S}(T')$ for all $T'<T$ and $y$ is bounded above on $[0,T)$, then $\mathcal{S}(T)$; and (local continuation) whenever $\mathcal{S}(T)$, then $\mathcal{S}(T+\delta)$ for some $\delta>0$; then $\mathcal{S}(T)$ for every $T$. Neither theorem resolves the Clay problem.
+```
+
+Section "Refuted claims", item "The tether damps the energy budget":
+
+```
+\item \textbf{The tether damps the energy budget.} This is refuted. Let $B$ be a symmetric bilinear form on a real vector space $V$ with $B(x,x)\le0$ for all $x\in V$ (C3), and let $h\in V$ stand for $\delta H$. Then $B(h,h)<0$ if and only if $B(m,h)\neq0$ for some $m\in V$. Consequently, if $B(m,h)=0$ for all $m$ (C2), then $B(h,h)=0$, so the tether contributes nothing to $dH/dt$; and if $B(h,h)=0$, then $B(m,h)=0$ for all $m$: \lean{ObstructionAudit.energy_damping_iff_not_degenerate}, \lean{ObstructionAudit.bilin_kernel_of_nonpos_of_self_zero}.
+```
+
+Section "Refuted claims", item "Jacobi vanishes on the reduced (divergence-free) orbit":
+
+```
+\item \textbf{Jacobi vanishes on the reduced (divergence-free) orbit.} This is refuted whenever the coupling is nonzero. In the cross-product model $H=\mathbb{R}^3$, $P(a,b)=a\times b$, $u=e_1$, if $\kappa w\neq0$ then $J(e_2,e_2,e_3)\neq0$ (\lean{JacobiWitness.tethered_jacobiator_ne_zero}). In the field model, if $\kappa w\neq0$ then $J_T(a,a,a)\neq0$ at the divergence-free field $u=(\sin y,0,0)$ for the divergence-free field $a=(0,0,\sin x)$ (\lean{FieldJacobi.shearY_jacobi_fails_transverse}, \lean{FieldJacobi.divFree_aZ}). The dissipative part is nonpositive on real fields: if $u$ and $a$ are real fields and $\kappa,w\in\mathbb{R}$ with $\kappa w\ge0$, then $d(a)=-\kappa w\,\langle\Pi_ua,\Pi_ua\rangle$ has real part $\le0$ and imaginary part $0$ (\lean{FieldMetriplectic.dissF_nonpos}): the bracket is metriplectic, not Poisson.
+```
+
+Section "Refuted claims", item "The shear example shows the reduced orbit is necessary":
+
+```
+\item \textbf{The shear example shows the reduced orbit is necessary.} This is partly refuted. The failure for the non-divergence-free shear $u=(\sin x,0,0)$ is correct when $\kappa w\neq0$: then $J_T(a,a,a)\neq0$ at $u=(\sin x,0,0)$ for the constant field $a=(1,0,0)$ (\lean{FieldJacobi.shearX_jacobi_fails}), and $(\sin x,0,0)$ is not divergence-free (\lean{FieldJacobi.not_divFree_uX}); but divergence-free fields also fail, as in the previous item.
 ```
 
 See the doc comment of `FTVerified/Semantics.lean` for the fixed reading of the paper's terms and the scope.
 
-## Status (2026-11-23): still NOT certifying
+## Status (2026-12-09): certifying, whole paper
 
-`TRUTH_GATE.lock` keeps `"certifying": false`, so the gate stays red on purpose.
+Every stated result of `paper/frohmanian-tether-verified.tex` is locked. The paper statements now carry every
+hypothesis of the corresponding Lean statements (this only states assumptions the Lean already
+uses; no conclusion is weakened): the Notation paragraph fixes `Π_u`, `𝔗_F`, `J`, `M`, the
+classical bracket and the field model; the feedback item states the calibrated-feedback and
+Route-A predicates exactly; the special-cases item states the field classes and the two
+assumptions of `tethered_jacobi_identity`; the majorant item states continuity on `[0,T]`, right
+derivatives on `[0,T)`, `y(0) ≥ 0`, `κ'' > 0` and `κ'' = κ/2 − C_abs > 0` for `layer2_bound`; the
+maximum-principle item states `ν ≥ 0`, the global maximum of `|ω|` and the differentiability
+hypotheses; the Route-A item states `κ'' = S/2 − C_abs > 0` and the three open hypotheses in full.
 
-Fixed on 2026-11-23: the 2026-11-16 re-audit found the lock was a tautology (`flow_contribution_zero_of_C2` is the term `hC2 M ω`, C2 read back). It is no longer cited. The paper item now states, and the lock certifies, `energy_damping_iff_not_degenerate`: for a symmetric bilinear form with `B(x,x) ≤ 0`, `B(h,h) < 0` iff `B(m,h) ≠ 0` for some `m`. The nontrivial direction is Cauchy–Schwarz for semidefinite forms (`bilin_kernel_of_nonpos_of_self_zero`); C2 is never the hypothesis that yields the conclusion. The lint findings (`CoadjointOrbit`, `Functional`, `KineticEnergyHamiltonian`, `DegenerateWRTKineticEnergy`) are gone: `paper_claim` uses Mathlib only. `scripts/TruthGateAudit.lean` now instantiates universe parameters before comparing the main theorem with `formal_claim` (same check as the sibling repositories).
-
-Extended on 2026-11-23: the paper wording was corrected to the kernel (kernel C2 only under its three hypotheses; `frohmanian_symplectic_tether_theorem` is Route-A uniqueness, not a smoothness theorem; `tethered_jacobi_identity` assumes vanishing; self-pairing is locked under `κ w ≥ 0`). The lock now also covers abstract C1/C3/C2, both kernel self-pairing and kernel C2 (with those hypotheses), uniqueness relative to a coefficient-fixing `C3` in finite dimension at least 3, the ODE comparison bound, and the low-degree Chevalley–Eilenberg facts.
-
-Still open (why the gate is red): the nine-term Jacobi expansion and field-model Jacobi identities; Jacobi special cases and the remaining refutations; Route-A feedback; Riccati blow-up and the maximum-principle lemmas; the global-regularity package; and every open item in Section 5.
-
-The history of the 2026-11-16 re-audit is in git (`git log -p TRUTH_GATE.md`).
+No Navier–Stokes regularity or Millennium claim is made. The history of the earlier partial
+lock is in git (`git log -p TRUTH_GATE.md`).

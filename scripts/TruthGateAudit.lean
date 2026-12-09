@@ -27,17 +27,43 @@ namespace TruthGateAudit
 
 def standard : List Name := [``propext, ``Classical.choice, ``Quot.sound]
 def mains : List Name := [
-  `FrohmanianTether.ObstructionAudit.energy_damping_iff_not_degenerate,
-  `Frohman.Tether.frohmanianTether_self_nonpos_of_mul_nonneg,
+  `Frohman.Tether.piU_comm_isometry,
   `Frohman.Tether.frohmanianTether_invariant,
-  `Frohman.Tether.frohmanianTether_degenerate,
+  `Frohman.Tether.frohmanianTether_self_nonpos,
+  `Frohman.Tether.frohmanianTether_self_nonpos_of_mul_nonneg,
   `FrohmanianTether.tetherKernel_self_nonpos,
+  `Frohman.Tether.frohmanianTether_degenerate,
   `FrohmanianTether.tetherKernel_degenerates_on_kinetic_energy,
+  `Frohman.Tether.jacobiator_nine_terms,
+  `Frohman.Tether.jacobi_iff_mixed_cancel,
+  `Frohman.Tether.FieldJacobi.jacF_eq_zero,
+  `Frohman.Tether.FieldJacobi.jacT_eq_mixedSum,
+  `Frohman.Tether.frohmanianTether_feedback,
+  `Frohman.Tether.feedback_fixes_coefficient,
+  `Frohman.Tether.routeA_determines_kappa,
   `Frohman.Tether.uniqueness_of_minimal_metric_tether,
-  `Frohman.Tether.comparison_bound,
   `Frohman.Tether.CE.d2_d1,
   `Frohman.Tether.CE.cocycle_of_coboundary,
-  `Frohman.Tether.CE.symPart_not_cochain]
+  `Frohman.Tether.CE.symPart_not_cochain,
+  `Frohman.Tether.jacobiator_eq_zero_of_central,
+  `Frohman.Tether.FieldJacobi.shearY_jacobi_holds,
+  `FrohmanianTether.tethered_jacobi_identity,
+  `Frohman.Tether.comparison_bound,
+  `Frohman.Tether.Riccati.tethered_ceiling,
+  `Frohman.Tether.layer2_bound,
+  `Frohman.Tether.Riccati.riccati_blowup,
+  `Frohman.Tether.viscous_nonpos_at_max,
+  `Frohman.Tether.periodic_exists_max,
+  `Frohman.Tether.frohmanian_symplectic_tether_theorem,
+  `Frohman.Tether.frohmanian_symplectic_tether_theorem_global,
+  `FrohmanianTether.ObstructionAudit.energy_damping_iff_not_degenerate,
+  `FrohmanianTether.ObstructionAudit.bilin_kernel_of_nonpos_of_self_zero,
+  `Frohman.Tether.JacobiWitness.tethered_jacobiator_ne_zero,
+  `Frohman.Tether.FieldJacobi.shearY_jacobi_fails_transverse,
+  `Frohman.Tether.FieldJacobi.divFree_aZ,
+  `Frohman.Tether.FieldMetriplectic.dissF_nonpos,
+  `Frohman.Tether.FieldJacobi.shearX_jacobi_fails,
+  `Frohman.Tether.FieldJacobi.not_divFree_uX]
 
 
 partial def reach (env : Environment) (todo : List Name) (seen : NameSet) : NameSet :=
