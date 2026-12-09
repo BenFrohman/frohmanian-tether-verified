@@ -754,7 +754,7 @@ def paper_claim_routeA : Prop :=
           (∀ x ∈ Set.Ico 0 T, HasDerivWithinAt y (y' x) (Set.Ici x) x) ∧
           ∀ x ∈ Set.Ico 0 T, y' x ≤ C * y x ^ 2 - (S / 2 - Cabs) * y x ^ 3) →
         (∀ T, 0 < T → (∀ T' < T, Sm T') → (∃ M, ∀ t ∈ Set.Ico 0 T, y t ≤ M) → Sm T) →
-        (∀ T, Sm T → ∃ δ > 0, Sm (T + δ)) →
+        (∀ T, Sm T → ∃ dt > 0, Sm (T + dt)) →
         ∀ T, Sm T))
 
 theorem routeA_adm_iff {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
