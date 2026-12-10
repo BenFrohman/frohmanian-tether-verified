@@ -5,6 +5,17 @@
 Author: [Benjamin Stanley Frohman](https://orcid.org/0009-0006-7068-3718) (ORCID 0009-0006-7068-3718). Licensed under [Apache-2.0](LICENSE); see [NOTICE](NOTICE) and [CITATION.cff](CITATION.cff).
 
 
+## Current official CI kernel certificate
+
+[certificates/kernel-certificate-run48294323656-96298880/](certificates/kernel-certificate-run48294323656-96298880/) holds the unmodified CI artifact from [run 48294323656](https://github.com/BenFrohman/frohmanian-tether-verified/actions/runs/48294323656) on commit `96298880` (main), whose Lean sources match this branch. Quoted from its files:
+- `lean-toolchain: leanprover/lean4:v4.30.0-rc1`
+- `Build completed successfully (8296 jobs).`
+- `RESULT: 0 hits`
+- `AUDIT PASS: 723 theorems in 30 modules depend only on propext, Classical.choice, Quot.sound (or on no axioms)`
+- `RESULT: 32 of 32 modules replayed through the kernel, 0 failures`
+
+The earlier certificate files in `certificates/` (run 43937815391) are kept unchanged as history.
+
 ## Kernel certificate
 
 [certificates/CERTIFICATE.md](certificates/CERTIFICATE.md): commit `d8d8164`, `leanprover/lean4:v4.30.0-rc1`. `lake build` passes; the sorry/axiom scan finds 0 hits; **659 theorems depend only on `propext`, `Classical.choice`, `Quot.sound`**; 31 of 31 modules replayed through the kernel, 0 failures ([CI run](https://github.com/BenFrohman/frohmanian-tether-verified/actions/runs/43937815391)).
@@ -66,3 +77,13 @@ Copyright 2026 Benjamin Stanley Frohman. Licensed under Apache-2.0; see `LICENSE
 ## License and attribution
 
 This work is licensed under the Apache License 2.0 (see [LICENSE](LICENSE) and [NOTICE](NOTICE)). Any use, reproduction, or redistribution, in whole or in part, must retain the NOTICE file and credit Benjamin Stanley Frohman as the author. If you use this work in a publication, please cite it (see [CITATION.cff](CITATION.cff) / the Zenodo DOI).
+
+## Zenodo records: current versions
+
+Zenodo records cited above or linking to this repository, with their concept DOI and the current version on Zenodo. Version DOIs cited elsewhere in this README for a specific earlier version are left as they were.
+
+- The Truth Gate: Locking Lean Formalizations to Their Papers' Exact Claims: concept DOI (all versions) [10.5281/zenodo.24296029](https://doi.org/10.5281/zenodo.24296029); current version 1.0.2 (2026-12-03) [10.5281/zenodo.24810506](https://doi.org/10.5281/zenodo.24810506).
+- Failure of Antisymmetry and of the Cyclic Jacobi Identity for a Specified Finite-Fourier Tethered Operation (Companion paper II): concept DOI (all versions) [10.5281/zenodo.24145334](https://doi.org/10.5281/zenodo.24145334); current version 1.1 (2026-11-11) [10.5281/zenodo.24145335](https://doi.org/10.5281/zenodo.24145335).
+- A Restricted Jacobi Identity (Elementary Checked Boundary Case) for the Field-Level Tethered Bracket on the Divergence-Free Shear Class (Companion paper I): concept DOI (all versions) [10.5281/zenodo.24145328](https://doi.org/10.5281/zenodo.24145328); current version 1.1 (2026-11-11) [10.5281/zenodo.24145329](https://doi.org/10.5281/zenodo.24145329).
+- The Jacobi identity for the Lie–Poisson bracket on the regular dual of sdiff(T^3), with every cancellation displayed: concept DOI (all versions) [10.5281/zenodo.24145326](https://doi.org/10.5281/zenodo.24145326); current version 1.1 (2026-11-11) [10.5281/zenodo.24145327](https://doi.org/10.5281/zenodo.24145327).
+- The Frohmanian Tether: A Machine-Checked Audit of Its Architecture and Obstructions: concept DOI (all versions) [10.5281/zenodo.23972601](https://doi.org/10.5281/zenodo.23972601); current version (2026-11-05) [10.5281/zenodo.23972602](https://doi.org/10.5281/zenodo.23972602).
