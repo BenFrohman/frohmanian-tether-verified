@@ -1,5 +1,7 @@
 # Frohmanian Tether: verified architecture and obstructions
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23972602.svg)](https://doi.org/10.5281/zenodo.23972602)
+
 [![Kernel certificate](https://github.com/BenFrohman/./actions/workflows/kernel-certificate.yml/badge.svg?branch=main)](https://github.com/BenFrohman/./actions/workflows/kernel-certificate.yml) [![Layout and headers](https://github.com/BenFrohman/./actions/workflows/layout.yml/badge.svg?branch=main)](https://github.com/BenFrohman/./actions/workflows/layout.yml) [![Lean header](https://github.com/BenFrohman/./actions/workflows/lean-header.yml/badge.svg?branch=main)](https://github.com/BenFrohman/./actions/workflows/lean-header.yml) [![Lean](https://github.com/BenFrohman/./actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/BenFrohman/./actions/workflows/lean.yml) [![truth-gate](https://github.com/BenFrohman/./actions/workflows/truth-gate.yml/badge.svg?branch=main)](https://github.com/BenFrohman/./actions/workflows/truth-gate.yml) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) [![ORCID](https://img.shields.io/badge/ORCID-0009--0006--7068--3718-brightgreen.svg)](https://orcid.org/0009-0006-7068-3718)
 
 Author: [Benjamin Stanley Frohman](https://orcid.org/0009-0006-7068-3718) (ORCID 0009-0006-7068-3718). Licensed under [Apache-2.0](LICENSE); see [NOTICE](NOTICE) and [CITATION.cff](CITATION.cff).
@@ -87,3 +89,7 @@ Zenodo records cited above or linking to this repository, with their concept DOI
 - A Restricted Jacobi Identity (Elementary Checked Boundary Case) for the Field-Level Tethered Bracket on the Divergence-Free Shear Class (Companion paper I): concept DOI (all versions) [10.5281/zenodo.24145328](https://doi.org/10.5281/zenodo.24145328); current version 1.1 (2026-11-11) [10.5281/zenodo.24145329](https://doi.org/10.5281/zenodo.24145329).
 - The Jacobi identity for the Lie–Poisson bracket on the regular dual of sdiff(T^3), with every cancellation displayed: concept DOI (all versions) [10.5281/zenodo.24145326](https://doi.org/10.5281/zenodo.24145326); current version 1.1 (2026-11-11) [10.5281/zenodo.24145327](https://doi.org/10.5281/zenodo.24145327).
 - The Frohmanian Tether: A Machine-Checked Audit of Its Architecture and Obstructions: concept DOI (all versions) [10.5281/zenodo.23972601](https://doi.org/10.5281/zenodo.23972601); current version (2026-11-05) [10.5281/zenodo.23972602](https://doi.org/10.5281/zenodo.23972602).
+
+## Citation
+
+Please cite [CITATION.cff](CITATION.cff) and the published Zenodo record: [10.5281/zenodo.23972602](https://doi.org/10.5281/zenodo.23972602).
